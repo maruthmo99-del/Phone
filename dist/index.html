@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bosetech Phone is an online smartphone retailer in Kenya offering smartphones and flexible Lipa Mdogo Mdogo payment arrangements.">
+  <meta name="theme-color" content="#101828">
+  <title>Bosetech Phone | Smartphones & Flexible Payments in Kenya</title>
+  <style>
+    :root {
+      --navy: #101828;
+      --navy-2: #1d2939;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --green: #25d366;
+      --red: #dc2626;
+      --ink: #182230;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --cream: #fff7ed;
+      --success: #15803d;
+      --shadow: 0 12px 35px rgba(16,24,40,.08);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; color: var(--ink); background: #f7f8fa; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(16,24,40,.98); color: white; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+    .nav-shell { max-width: var(--max); min-height: 72px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: fit-content; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--orange); font-weight: 900; letter-spacing: -1px; }
+    .brand-copy strong { display: block; font-size: 17px; line-height: 1.1; }
+    .brand-copy small { color: #d0d5dd; font-size: 11px; }
+    .nav-toggle { display: none; width: 44px; height: 44px; border: 1px solid #344054; border-radius: 10px; background: transparent; color: white; align-items: center; justify-content: center; cursor: pointer; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu a { text-decoration: none; color: #eaecf0; font-size: 13px; font-weight: 700; padding: 9px 8px; border-radius: 8px; white-space: nowrap; }
+    .nav-menu a:hover, .nav-menu a.active { color: white; background: rgba(255,255,255,.1); }
+    .nav-menu .nav-more { display: none; }
+    main { min-height: 70vh; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, #27364f 62%, #344054 100%); color: white; overflow: hidden; }
+    .hero-inner { min-height: 470px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 38px; padding: 48px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--orange); font-size: 12px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }
+    .hero h1 { max-width: 700px; margin: 12px 0 18px; font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: -2.5px; }
+    .hero h1 span { color: #fdba74; }
+    .hero-lead { max-width: 620px; margin: 0 0 28px; color: #d0d5dd; font-size: clamp(17px, 2vw, 20px); }
+    .hero-actions, .button-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .btn { border: 0; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 18px; text-decoration: none; font-weight: 800; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--orange); color: white; box-shadow: 0 10px 24px rgba(249,115,22,.22); }
+    .btn-primary:hover { background: var(--orange-dark); }
+    .btn-outline { border: 1px solid #98a2b3; color: white; background: transparent; }
+    .btn-whatsapp { background: var(--green); color: white; }
+    .hero-panel { position: relative; min-height: 340px; border: 1px solid rgba(255,255,255,.16); border-radius: 24px; padding: 20px; background: radial-gradient(ellipse at 50% 20%,rgba(249,115,22,.24),transparent 55%),rgba(255,255,255,.06); }
+    .hero-product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 100%; }
+    .hero-product-grid .product-media:first-child { grid-row: span 2; min-height: 298px; }
+    .hero-product-grid .product-media:not(:first-child) { min-height: 143px; }
+    .product-media { position: relative; min-height: 205px; overflow: hidden; border-radius: 15px; background: #f8fafc; }
+    .image-placeholder { position: relative; min-height: 205px; padding: 16px; border: 1px solid #e4e7ec; border-radius: 15px; background: linear-gradient(145deg,#fff 0%,#f8fafc 75%,#fff7ed 100%); color: var(--navy); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .image-placeholder[hidden] { display: none; }
+    .product-media > .image-placeholder { height: 100%; min-height: inherit; }
+    .product-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 10px; object-fit: contain; background: white; opacity: 0; transition: transform .2s ease, opacity .2s ease; }
+    .product-image.loaded { opacity: 1; }
+    .product-media:hover .product-image { transform: scale(1.035); }
+    .image-placeholder::after { content: ""; position: absolute; width: 140px; height: 140px; border: 1px solid rgba(249,115,22,.13); border-radius: 50%; right: -42px; top: -50px; }
+    .image-placeholder .placeholder-mark { font-size: 31px; line-height: 1; color: var(--orange-dark); }
+    .image-placeholder .placeholder-label { position: relative; z-index: 1; font-size: 12px; font-weight: 800; }
+    .image-placeholder .placeholder-model { display: block; font-size: 15px; font-weight: 900; }
+    .image-placeholder .placeholder-caption { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 600; }
+    .hero-panel .image-placeholder { border-color: rgba(255,255,255,.55); box-shadow: 0 14px 30px rgba(16,24,40,.18); }
+    .hero-panel .product-media { box-shadow: 0 14px 30px rgba(16,24,40,.18); }
+    .trust-strip { background: white; border-bottom: 1px solid var(--line); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item { min-height: 92px; display: flex; align-items: center; gap: 12px; padding: 18px; border-right: 1px solid var(--line); }
+    .trust-item:last-child { border-right: 0; }
+    .trust-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; display: grid; place-items: center; background: var(--cream); color: var(--orange-dark); font-size: 20px; }
+    .trust-item strong { display: block; font-size: 14px; }
+    .trust-item span { color: var(--muted); font-size: 12px; }
+    .section { padding: 72px 0; }
+    .section-soft { background: var(--soft); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 30px; }
+    .section-head h2, .page-head h1 { margin: 6px 0 8px; color: var(--navy); font-size: clamp(29px, 4vw, 42px); line-height: 1.12; letter-spacing: -1.2px; }
+    .section-head p, .page-head p { margin: 0; color: var(--muted); }
+    .home-products { padding-top: 48px; }
+    .category-row { display: flex; gap: 9px; flex-wrap: wrap; margin: -10px 0 22px; }
+    .category-link { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: white; text-decoration: none; font-size: 13px; font-weight: 800; }
+    .category-link:hover { border-color: var(--orange); color: var(--orange-dark); }
+    .category-link span { color: var(--muted); font-size: 11px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-card { position: relative; background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: 0 6px 20px rgba(16,24,40,.04); }
+    .step-number { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; font-weight: 900; margin-bottom: 18px; }
+    .step-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .feature-card .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--cream); color: var(--orange-dark); font-size: 23px; margin-bottom: 16px; }
+    .feature-card h3 { margin: 0 0 8px; }
+    .feature-card p { margin: 0; color: var(--muted); }
+    .page-head { padding: 54px 0 38px; background: white; border-bottom: 1px solid var(--line); }
+    .breadcrumbs { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .breadcrumbs a { text-decoration: none; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+    .content-card, .side-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(16,24,40,.04); }
+    .content-card { padding: 34px; }
+    .side-card { position: sticky; top: 92px; padding: 24px; }
+    .content-card h2, .content-card h3 { color: var(--navy); }
+    .content-card p, .content-card li { color: #475467; }
+    .content-card ul { padding-left: 20px; }
+    .policy-note { border-left: 4px solid var(--orange); background: var(--cream); border-radius: 0 10px 10px 0; padding: 16px 18px; color: #7c2d12; }
+    .bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .search { flex: 1 1 260px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--ink); }
+    .chips { display: flex; gap: 7px; overflow-x: auto; width: 100%; padding: 2px 0 6px; }
+    .chip { border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 13px; border-radius: 999px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .chip.on { background: var(--navy); color: white; border-color: var(--navy); }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; min-height: 390px; box-shadow: 0 5px 18px rgba(16,24,40,.04); transition: transform .15s, box-shadow .15s; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card .product-media { min-height: 190px; margin-bottom: 12px; }
+    .price-pending { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 11px; }
+    .card-actions .btn { min-height: 40px; padding: 7px 8px; font-size: 11px; text-align: center; }
+    .card-actions .btn-details { border: 1px solid var(--line); color: var(--navy); background: white; }
+    .card-actions .btn-wa { background: var(--green); color: white; }
+    .offer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .offer-card { display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: 0 5px 18px rgba(16,24,40,.04); }
+    .offer-card .product-media { min-height: 190px; margin-bottom: 12px; }
+    .offer-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .offer-term { padding: 9px; border-radius: 10px; background: var(--soft); }
+    .offer-term small { display: block; color: var(--muted); font-size: 10px; }
+    .offer-term strong { font-size: 14px; }
+    .offer-footnote { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+    .br { font-size: 11px; font-weight: 900; color: var(--orange-dark); letter-spacing: .7px; }
+    .nm { margin: 4px 0 10px; min-height: 50px; display: flex; justify-content: space-between; align-items: start; gap: 8px; font-size: 18px; font-weight: 850; }
+    .tag { background: var(--red); color: white; font-size: 9px; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+    .sp { color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .sp b { color: var(--ink); }
+    .pr { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: end; gap: 8px; }
+    .pr small { display: block; color: var(--muted); font-size: 11px; }
+    .dep { color: var(--navy); font-size: 19px; font-weight: 900; }
+    .dep.sale { color: var(--success); }
+    .old { text-decoration: line-through; color: var(--muted); font-size: 11px; margin-right: 5px; }
+    .off { color: var(--success); font-size: 11px; font-weight: 800; }
+    .dl { text-align: right; font-size: 15px; font-weight: 800; }
+    .orow { display: flex; gap: 8px; margin-top: 12px; }
+    .orow .btn { flex: 1; min-height: 42px; padding: 8px 10px; background: var(--orange); color: white; }
+    .rf { flex: 0 0 96px; border: 1px dashed #f79047; border-radius: 9px; display: grid; place-items: center; text-align: center; font-size: 10px; font-weight: 900; color: var(--orange-dark); }
+    .empty { grid-column: 1/-1; text-align: center; color: var(--muted); background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 42px 20px; }
+    .process-list { display: grid; gap: 12px; }
+    .process-item { display: grid; grid-template-columns: 50px 1fr; gap: 14px; align-items: start; padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+    .process-item .icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 13px; background: var(--cream); color: var(--orange-dark); font-size: 22px; }
+    .process-item h3 { margin: 0 0 4px; }
+    .process-item p { margin: 0; color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form { display: grid; gap: 13px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 800; }
+    .field input, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: white; color: var(--ink); }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .form-status { display: none; margin: 0; border-radius: 10px; padding: 12px 14px; background: #ecfdf3; color: #067647; }
+    .form-status.show { display: block; }
+    .tracking-box { max-width: 660px; margin: 0 auto; }
+    .status-preview { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 24px; }
+    .status-step { text-align: center; color: var(--muted); font-size: 10px; }
+    .status-dot { width: 18px; height: 18px; border: 2px solid #d0d5dd; border-radius: 50%; background: white; margin: 0 auto 7px; }
+    .review-empty { text-align: center; border: 1px dashed #98a2b3; background: #f9fafb; border-radius: var(--radius); padding: 40px 24px; }
+    .review-empty .stars { color: #b7bbc5; letter-spacing: 4px; font-size: 24px; }
+    .guarantee-banner { border-radius: 22px; background: linear-gradient(135deg,var(--navy),#344054); color: white; padding: 34px; }
+    .guarantee-banner h2 { margin: 0 0 10px; font-size: 30px; }
+    .guarantee-banner p { margin: 0; color: #d0d5dd; }
+    .guarantee-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 18px; }
+    .guarantee-item { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .guarantee-item strong { display: block; color: var(--navy); margin-bottom: 6px; }
+    .guarantee-item p { color: var(--muted); margin: 0; font-size: 14px; }
+    .footer { background: var(--navy); color: #d0d5dd; margin-top: 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3,1fr); gap: 28px; padding: 46px 0 34px; }
+    .footer h3 { color: white; margin: 0 0 12px; font-size: 14px; }
+    .footer p { margin: 0; font-size: 13px; }
+    .footer-links { display: grid; gap: 7px; }
+    .footer-links a { color: #d0d5dd; text-decoration: none; font-size: 13px; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid #344054; padding: 16px 0; text-align: center; font-size: 12px; }
+    .floating-wa { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: white; text-decoration: none; box-shadow: 0 10px 28px rgba(37,211,102,.35); font-weight: 900; }
+    #toast { position: fixed; left: 50%; bottom: 22px; z-index: 60; transform: translate(-50%,20px); background: var(--navy); color: white; border-radius: 10px; padding: 11px 16px; opacity: 0; pointer-events: none; transition: .2s; max-width: calc(100% - 32px); text-align: center; font-size: 13px; }
+    #toast.show { opacity: 1; transform: translate(-50%,0); }
+    @media (max-width: 1180px) {
+      .nav-toggle { display: flex; }
+      .nav-menu { display: none; position: absolute; top: 72px; left: 0; right: 0; max-height: calc(100vh - 72px); overflow-y: auto; background: var(--navy); border-top: 1px solid #344054; padding: 10px 16px 16px; align-items: stretch; }
+      .nav-menu.open { display: grid; grid-template-columns: repeat(2,1fr); }
+      .nav-menu a { padding: 12px; }
+      .hero-inner { grid-template-columns: 1fr .8fr; min-height: 400px; gap: 20px; }
+      .hero-panel { min-height: 280px; padding: 12px; }
+      .hero-product-grid .product-media:first-child { min-height: 252px; }
+      .hero-product-grid .product-media:not(:first-child) { min-height: 120px; }
+      .trust-grid { grid-template-columns: repeat(2,1fr); }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .steps-grid { grid-template-columns: repeat(2,1fr); }
+      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .offer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .content-grid { grid-template-columns: 1fr; }
+      .side-card { position: static; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-shell { padding-inline: 16px; }
+      .brand-copy strong { font-size: 15px; }
+      .nav-menu.open { grid-template-columns: 1fr; }
+      .hero-inner { grid-template-columns: 1fr; padding: 40px 0 28px; gap: 24px; }
+      .hero h1 { letter-spacing: -1.5px; font-size: clamp(36px,10vw,50px); }
+      .hero-panel { min-height: 220px; }
+      .hero-product-grid .product-media:first-child { min-height: 196px; }
+      .hero-product-grid .product-media:not(:first-child) { min-height: 92px; }
+      .hero-panel .image-placeholder { padding: 11px; }
+      .hero-product-grid .placeholder-label { font-size: 10px; }
+      .hero-product-grid .placeholder-model { font-size: 12px; }
+      .hero-product-grid .placeholder-caption { font-size: 9px; }
+      .hero-actions .btn { width: 100%; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .trust-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .trust-item:last-child { border-bottom: 0; }
+      .section { padding: 54px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .steps-grid, .feature-grid, .grid, .offer-grid, .contact-grid, .guarantee-grid { grid-template-columns: 1fr; }
+      .card { min-height: 260px; }
+      .page-head { padding: 38px 0 28px; }
+      .content-card { padding: 22px 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+      .status-preview { grid-template-columns: repeat(7,70px); overflow-x: auto; padding-bottom: 8px; }
+      .floating-wa { width: 54px; height: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#home" data-route="home" aria-label="Bosetech Phone home">
+        <span class="brand-mark">B</span>
+        <span class="brand-copy"><strong>BOSETECH PHONE</strong><small>Smartphones made accessible</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#shop" data-route="shop">Shop Phones</a>
+        <a href="#about" data-route="about">Who We Are</a>
+        <a href="#ordering" data-route="ordering">How Ordering Works</a>
+        <a href="#delivery" data-route="delivery">Delivery Policy</a>
+        <a href="#payment" data-route="payment">Payment Policy</a>
+        <a href="#tracking" data-route="tracking">Track My Order</a>
+        <a href="#warranty" data-route="warranty">Warranty &amp; Returns</a>
+        <a href="#reviews" data-route="reviews">Customer Reviews</a>
+        <a href="#contact" data-route="contact">Contact Us</a>
+        <a href="#guarantee" data-route="guarantee">Delivery &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home" data-page="home">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div>
+            <div class="eyebrow">Smartphones · Kenya</div>
+            <h1>Find Your Dream Smartphone with <span>Flexible Payments.</span></h1>
+            <p class="hero-lead">Get your favourite smartphone through affordable deposits and flexible Lipa Mdogo Mdogo payment plans.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#home-products">Explore Smartphones</a>
+              <a class="btn btn-whatsapp" href="https://wa.me/254790776575?text=Hi%20Bosetech%20Phone%2C%20I%20would%20like%20to%20order%20a%20smartphone." target="_blank" rel="noopener">Order Now on WhatsApp</a>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="Featured catalogue models; authentic product photos are pending">
+            <div class="hero-product-grid" id="heroProducts"></div>
+            <p style="margin:10px 2px 0;color:#eaecf0;font-size:11px;text-align:center">Authentic product photos will appear when supplied.</p>
+          </div>
+        </div>
+      </div>
+      <section class="section home-products" id="home-products" aria-labelledby="explore-heading">
+        <div class="container">
+          <div class="section-head"><div><div class="eyebrow">Shop by model</div><h2 id="explore-heading">Explore Our Smartphones</h2><p>Browse real catalogue models and confirm current stock before ordering.</p></div><a class="btn btn-outline" style="color:var(--navy);border-color:var(--line)" href="#shop">View all phones</a></div>
+          <div class="category-row" id="homeCategories" aria-label="Available phone brands"></div>
+          <div class="grid" id="homeGrid"></div>
+          <p class="offer-footnote">Full selling prices are not included in the existing catalogue. Please confirm the total price before purchase; deposits and daily amounts shown are the configured catalogue figures.</p>
+        </div>
+      </section>
+      <section class="section section-soft" aria-labelledby="offers-heading">
+        <div class="container">
+          <div class="section-head"><div><div class="eyebrow">Selected catalogue offers</div><h2 id="offers-heading">Smartphones on Flexible Payment Plans</h2><p>Offers below use the deposit and daily payment figures already configured for those devices.</p></div></div>
+          <div class="offer-grid" id="offerGrid"></div>
+          <p class="offer-footnote">Full selling price and payment duration are not configured in the catalogue. Confirm both, and any applicable charges, before agreeing to a payment plan.</p>
+        </div>
+      </section>
+      <div class="trust-strip">
+        <div class="container trust-grid">
+          <div class="trust-item"><span class="trust-icon">▦</span><div><strong>Flexible payments</strong><span>Deposits and daily instalments</span></div></div>
+          <div class="trust-item"><span class="trust-icon">⌖</span><div><strong>Nairobi &amp; Kenya</strong><span>Delivery where available</span></div></div>
+          <div class="trust-item"><span class="trust-icon">✓</span><div><strong>Verified instructions</strong><span>Confirm official payment details</span></div></div>
+          <div class="trust-item"><span class="trust-icon">◉</span><div><strong>Customer support</strong><span>Assistance before and after order</span></div></div>
+        </div>
+      </div>
+      <section class="section" aria-labelledby="home-how">
+        <div class="container">
+          <div class="section-head"><div><div class="eyebrow">Simple process</div><h2 id="home-how">How It Works</h2></div><a class="btn btn-outline" style="color:var(--navy);border-color:var(--line)" href="#ordering">View full guide</a></div>
+          <div class="steps-grid">
+            <article class="step-card"><span class="step-number">1</span><h3>Browse</h3><p>Compare available models, specifications and payment options.</p></article>
+            <article class="step-card"><span class="step-number">2</span><h3>Choose</h3><p>Select the device and payment arrangement that suit you.</p></article>
+            <article class="step-card"><span class="step-number">3</span><h3>Confirm</h3><p>Contact us to confirm availability, price and payment instructions.</p></article>
+            <article class="step-card"><span class="step-number">4</span><h3>Receive</h3><p>Arrange delivery and confirm receipt of your smartphone.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="section section-soft" aria-labelledby="why-us">
+        <div class="container">
+          <div class="section-head"><div><div class="eyebrow">Why shop with us</div><h2 id="why-us">Why Bosetech Phone?</h2></div></div>
+          <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon">▰</span><h3>Affordable choices</h3><p>Explore smartphones at different deposit and daily payment levels.</p></article>
+            <article class="feature-card"><span class="feature-icon">◎</span><h3>Transparent process</h3><p>Confirm the device, total price and payment arrangement before proceeding.</p></article>
+            <article class="feature-card"><span class="feature-icon">⌂</span><h3>Delivery support</h3><p>Nairobi and countrywide delivery may be available depending on the destination.</p></article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-shop" data-page="shop">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Shop Phones</div><h1>Available Smartphones</h1><p id="count">Loading devices…</p></div></div>
+      <div class="section"><div class="container">
+        <div class="bar"><input class="search" id="q" placeholder="Search device, e.g. A3X or 128GB" oninput="draw()"><div class="chips" id="chips"></div></div>
+        <div class="grid" id="g"></div>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-about" data-page="about">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Who We Are</div><h1>About Bosetech Phone</h1><p>An online smartphone retailer serving customers across Kenya.</p></div></div>
+      <div class="section"><div class="container content-grid">
+        <article class="content-card">
+          <h2>Who We Are</h2><p>Bosetech Phone is an online smartphone shop that helps customers in Kenya find available devices and understand their payment options. We serve customers in Nairobi and other locations across the country where delivery arrangements can be confirmed.</p>
+          <h2>Our Mission</h2><p>To make smartphone shopping simple, convenient and transparent by providing clear device information, confirming prices and payment arrangements, and supporting customers from inquiry through delivery.</p>
+          <h2>Lipa Mdogo Mdogo</h2><p>Our ordering model offers a deposit and subsequent daily instalments for qualifying arrangements. Exact total prices, deposits, instalment amounts, payment duration and deadlines must be confirmed for the selected device before you proceed.</p>
+          <h2>Our Commitment</h2><ul><li>Clear communication and accurate order details.</li><li>Respectful, responsive customer support.</li><li>Transparent verification of payment instructions.</li><li>Updates and delivery information when available.</li></ul>
+          <h2>Contact Us</h2><p>For the fastest response, use our official WhatsApp number: <strong><a href="https://wa.me/254790776575" target="_blank" rel="noopener">0790 776 575</a></strong>. You can also use the <a href="#contact">Contact Us</a> page to prepare a WhatsApp message.</p>
+        </article>
+        <aside class="side-card"><h3>Customer-first promise</h3><p>We believe an online purchase should be clear, convenient and easy to verify.</p><div class="policy-note">Bosetech Phone operates online. A physical shop or office is not claimed unless officially confirmed.</div><br><a class="btn btn-primary" href="#shop" style="width:100%">Shop phones</a></aside>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-ordering" data-page="ordering">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / How Ordering Works</div><h1>How Ordering Works</h1><p>A clear, seven-step guide to purchasing from Bosetech Phone.</p></div></div>
+      <div class="section"><div class="container content-grid">
+        <article class="content-card">
+          <div class="process-list">
+            <div class="process-item"><div class="icon">1</div><div><h3>Browse available smartphones</h3><p>Use the shop page to compare brands, specifications, deposits and daily payment options.</p></div></div>
+            <div class="process-item"><div class="icon">2</div><div><h3>Select your preferred device</h3><p>Choose the model and configuration that you want to inquire about.</p></div></div>
+            <div class="process-item"><div class="icon">3</div><div><h3>Contact us</h3><p>Send your order through the website’s WhatsApp link or the existing Eazy2Get ordering system.</p></div></div>
+            <div class="process-item"><div class="icon">4</div><div><h3>Confirm availability and terms</h3><p>We confirm the device, stock, price and selected payment arrangement before you proceed.</p></div></div>
+            <div class="process-item"><div class="icon">5</div><div><h3>Receive confirmation and payment instructions</h3><p>Receive order confirmation and official payment instructions through our verified communication channels.</p></div></div>
+            <div class="process-item"><div class="icon">6</div><div><h3>Arrange delivery</h3><p>Provide accurate delivery information. Charges and timing depend on the destination and must be confirmed.</p></div></div>
+            <div class="process-item"><div class="icon">7</div><div><h3>Receive and confirm</h3><p>Receive the smartphone and confirm receipt with Bosetech Phone.</p></div></div>
+          </div>
+        </article>
+        <aside class="side-card"><h3>Before you pay</h3><p>Verify the device, total price, deposit, instalments, duration and payment instructions.</p><a class="btn btn-primary" href="https://wa.me/254790776575?text=Hi%20Bosetech%20Phone%2C%20I%20need%20help%20placing%20an%20order." target="_blank" rel="noopener" style="width:100%">Ask about an order</a></aside>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-delivery" data-page="delivery">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Delivery Policy</div><h1>Delivery Policy</h1><p>Delivery arrangements are confirmed for each order.</p></div></div>
+      <div class="section"><div class="container content-grid">
+        <article class="content-card">
+          <h2>Where We Deliver</h2><p>Bosetech Phone serves customers in Nairobi and may arrange delivery to locations across Kenya. Examples include Thika, Kiambu, Machakos, Nakuru, Mombasa, Kisumu and other towns. Availability must be confirmed for your exact location.</p>
+          <h2>Before Payment</h2><ul><li>Provide accurate names, phone numbers and delivery details.</li><li>Confirm the delivery charge before making payment.</li><li>Confirm the expected delivery timeline before making payment.</li><li>Do not send payment until official instructions and order details have been verified.</li></ul>
+          <h2>Delivery Updates</h2><p>Where available, we will share delivery updates and courier or tracking information using the official communication channel connected to your order.</p>
+          <h2>Receiving Your Device</h2><p>Customers should inspect the device upon delivery where possible and confirm receipt. Report any concern promptly through our official support channels.</p>
+          <div class="policy-note"><strong>Important:</strong> Delivery timelines, courier arrangements and guarantees are not invented or assumed. Confirm all details for your order before payment.</div>
+        </article>
+        <aside class="side-card"><h3>Plan your delivery</h3><p>Share your area or town to confirm whether delivery is available and what charges apply.</p><a class="btn btn-whatsapp" href="https://wa.me/254790776575?text=Hi%20Bosetech%20Phone%2C%20please%20confirm%20delivery%20availability%20for%20my%20location." target="_blank" rel="noopener" style="width:100%">Check delivery</a></aside>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-payment" data-page="payment">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Payment Policy</div><h1>Payment Policy</h1><p>Always verify the payment terms and official instructions for your order.</p></div></div>
+      <div class="section"><div class="container content-grid">
+        <article class="content-card">
+          <h2>Payment Options</h2><p>Bosetech Phone may offer the following arrangements, subject to confirmation for the selected device:</p>
+          <ul><li><strong>Lipa Mdogo Mdogo:</strong> Deposit followed by daily instalments.</li><li><strong>Deposit payment:</strong> The required amount must be confirmed before payment.</li><li><strong>Daily instalments:</strong> Amount and payment duration must be confirmed.</li><li><strong>Full payment:</strong> The full payable amount must be confirmed.</li><li><strong>Cash on Delivery:</strong> Only where it is available and explicitly confirmed.</li></ul>
+          <h2>Terms to Confirm</h2><p>Before making payment, confirm in writing: the total phone price, required deposit, daily instalment amount, payment duration, applicable charges, payment deadlines and what happens if an instalment is missed.</p>
+          <h2>Payment Security</h2><p>Receive official payment instructions through the official Bosetech Phone communication channel. Do not send money or sensitive financial credentials to an unverified person or account.</p>
+          <div class="policy-note">Applicable charges and payment terms vary by order and supplier. No payment term is assumed until confirmed for your specific purchase.</div>
+        </article>
+        <aside class="side-card"><h3>Need clarification?</h3><p>Ask for a written breakdown of the total price and payment arrangement before paying.</p><a class="btn btn-primary" href="https://wa.me/254790776575?text=Hi%20Bosetech%20Phone%2C%20please%20send%20me%20the%20payment%20terms%20for%20a%20device." target="_blank" rel="noopener" style="width:100%">Ask for payment terms</a></aside>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-tracking" data-page="tracking">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Track My Order</div><h1>Track My Order</h1><p>Enter your order ID to begin an order-status lookup.</p></div></div>
+      <div class="section"><div class="container">
+        <div class="content-card tracking-box">
+          <form class="form" id="trackingForm" novalidate>
+            <div class="field"><label for="orderId">Order ID</label><input id="orderId" name="orderId" autocomplete="off" placeholder="Example: BTP-12345" required></div>
+            <button class="btn btn-primary" type="submit">Check order status</button>
+            <p class="form-status" id="trackingStatus" role="status"></p>
+          </form>
+          <p style="color:var(--muted);font-size:13px;margin-top:16px">Order lookup is not yet connected to an order-management system. Status information is not stored or displayed on this website. A backend database and authentication service are required to provide secure order tracking.</p>
+          <div class="status-preview" aria-label="Possible order statuses">
+            <div class="status-step"><span class="status-dot"></span>Received</div><div class="status-step"><span class="status-dot"></span>Confirmed</div><div class="status-step"><span class="status-dot"></span>Payment</div><div class="status-step"><span class="status-dot"></span>Preparing</div><div class="status-step"><span class="status-dot"></span>Dispatched</div><div class="status-step"><span class="status-dot"></span>Out for delivery</div><div class="status-step"><span class="status-dot"></span>Delivered</div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-warranty" data-page="warranty">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Warranty &amp; Returns</div><h1>Warranty &amp; Returns</h1><p>Coverage depends on the selected device and supplier.</p></div></div>
+      <div class="section"><div class="container content-grid">
+        <article class="content-card">
+          <h2>Warranty Coverage</h2><p>Warranty coverage, duration and terms vary by device and supplier. These details must be confirmed before purchase. No warranty coverage is implied or guaranteed unless stated for your specific order.</p>
+          <h2>Inspect at Delivery</h2><p>Where possible, inspect the device when it is delivered. Record any visible damage or defect immediately and notify official Bosetech Phone support.</p>
+          <h2>Reporting a Fault</h2><ol><li>Contact Bosetech Phone using the official WhatsApp number or another confirmed support channel.</li><li>Provide proof of purchase and the order or reference details.</li><li>Describe the fault clearly and include available photos or videos if requested.</li><li>Follow the assessment and return instructions provided for your case.</li></ol>
+          <h2>Returns and Replacement</h2><p>Return, replacement or refund eligibility depends on the device, supplier terms and the circumstances reported. Customers should receive applicable conditions in writing. Bosetech Phone does not promise a refund or replacement outside agreed terms.</p>
+          <div class="policy-note">Keep your proof of purchase and contact Bosetech Phone promptly if you find an issue. Warranty claims must be supported by purchase evidence.</div>
+        </article>
+        <aside class="side-card"><h3>Report a concern</h3><p>Use the official WhatsApp channel and keep your order details and proof of purchase ready.</p><a class="btn btn-whatsapp" href="https://wa.me/254790776575?text=Hi%20Bosetech%20Phone%2C%20I%20would%20like%20to%20report%20an%20issue%20with%20my%20device." target="_blank" rel="noopener" style="width:100%">Contact support</a></aside>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-reviews" data-page="reviews">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Customer Reviews</div><h1>Customer Reviews</h1><p>Genuine feedback from verified purchases will appear here.</p></div></div>
+      <div class="section"><div class="container"><div class="review-empty"><div class="stars">☆☆☆☆☆</div><h2>Our customer community is growing</h2><p>We are building our Bosetech Phone customer community. Customer experiences will appear here as verified purchases are completed.</p></div></div></div>
+    </section>
+
+    <section class="page" id="page-contact" data-page="contact">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Contact Us</div><h1>Contact Us</h1><p>Reach Bosetech Phone through our official communication channels.</p></div></div>
+      <div class="section"><div class="container contact-grid">
+        <article class="content-card"><h2>Official contact details</h2><p><strong>Phone / WhatsApp:</strong><br><a href="tel:+254790776575">0790 776 575</a></p><p><strong>WhatsApp:</strong><br><a href="https://wa.me/254790776575" target="_blank" rel="noopener">Open WhatsApp chat</a></p><p><strong>Website:</strong><br><a href="https://bosetechphone.vercel.app/" target="_blank" rel="noopener">bosetechphone.vercel.app</a></p><p style="color:var(--muted)">An email address is not currently configured in the existing website and has not been invented.</p></article>
+        <article class="content-card"><h2>Prepare a WhatsApp message</h2><form class="form" id="contactForm" novalidate>
+          <div class="field"><label for="contactName">Name</label><input id="contactName" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="contactTopic">What do you need help with?</label><input id="contactTopic" name="topic" required></div>
+          <div class="field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" required></textarea></div>
+          <button class="btn btn-whatsapp" type="submit">Continue on WhatsApp</button>
+          <p class="form-status" id="contactStatus" role="status"></p>
+        </form></article>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-guarantee" data-page="guarantee">
+      <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="#home">Home</a> / Delivery &amp; Security Guarantee</div><h1>BOSETECH PHONE – DELIVERY &amp; SECURITY GUARANTEE</h1><p>A transparent customer protection process for online smartphone purchases.</p></div></div>
+      <div class="section"><div class="container">
+        <div class="guarantee-banner"><h2>Your trust matters to us.</h2><p>At Bosetech Phone, we believe buying a smartphone online should be simple, transparent and convenient.</p></div>
+        <div class="guarantee-grid">
+          <article class="guarantee-item"><strong>A. Order verification</strong><p>Every customer receives confirmation of the selected device, price and payment arrangement before proceeding.</p></article>
+          <article class="guarantee-item"><strong>B. Device verification</strong><p>Where possible, customers receive actual device photos or videos before dispatch.</p></article>
+          <article class="guarantee-item"><strong>C. Secure payment</strong><p>Customers receive official payment instructions and should verify payments through official communication channels.</p></article>
+          <article class="guarantee-item"><strong>D. Delivery transparency</strong><p>Customers receive confirmed delivery details and courier tracking information when available.</p></article>
+          <article class="guarantee-item"><strong>E. Delivery confirmation</strong><p>Customers confirm that they have received their smartphone.</p></article>
+          <article class="guarantee-item"><strong>F. Customer support</strong><p>Contact Bosetech Phone for assistance before and after delivery.</p></article>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><h3>BOSETECH PHONE</h3><p>Online smartphone shopping with clear order confirmation and delivery arrangements across Kenya.</p><br><a class="btn btn-whatsapp" href="https://wa.me/254790776575?text=Hi%20Bosetech%20Phone%2C%20I%20need%20help%20with%20a%20device." target="_blank" rel="noopener">WhatsApp 0790 776 575</a></div>
+      <div><h3>Shop &amp; Support</h3><div class="footer-links"><a href="#shop">Shop Phones</a><a href="#ordering">How Ordering Works</a><a href="#tracking">Track My Order</a><a href="#contact">Contact Us</a></div></div>
+      <div><h3>Policies</h3><div class="footer-links"><a href="#delivery">Delivery Policy</a><a href="#payment">Payment Policy</a><a href="#warranty">Warranty &amp; Returns</a></div></div>
+      <div><h3>About</h3><div class="footer-links"><a href="#about">Who We Are</a><a href="#reviews">Customer Reviews</a><a href="#guarantee">Delivery &amp; Security Guarantee</a></div></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Bosetech Phone · Prices and stock are subject to change. Confirm availability before payment.</div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/254790776575?text=Hi%20Bosetech%20Phone%2C%20I%20want%20to%20inquire%20about%20a%20device." target="_blank" rel="noopener" aria-label="Chat with Bosetech Phone on WhatsApp">WA</a>
+  <div id="toast" role="status"></div>
+
+  <script>
+    var D=[
+      ["SAFARICOM","Neon Ultra 2","4GB / 64GB","3,750mAh (removable)","6.5\" IPS LCD",1000,55,null,"images/phones/safaricom-neon-ultra-2-4gb-64gb.png"],
+      ["VIVO","Y05","4GB / 64GB","6,500mAh, 15W","6.74\" HD+, 120Hz",1500,110,2000,"images/phones/vivo-y05-4gb-64gb.jpg"],
+      ["VIVO","Y11d","4GB / 128GB","6,500mAh, 44W","6.74\" HD+, 120Hz",2500,125,null,"images/phones/vivo-y11d-4gb-128gb.webp"],
+      ["VIVO","Y21d","4GB / 128GB","6,500mAh, 44W","6.68\" HD+, 90Hz",2600,130,null,"images/phones/vivo-y21d-4gb-128gb.png"],
+      ["OPPO","A3X","4GB / 64GB","5,100mAh, 45W","6.67\" IPS, 90Hz",1500,85,2900,"images/phones/oppo-a3x-4gb-64gb.jpg"],
+      ["OPPO","A3X","4GB / 128GB","5,100mAh, 45W","6.67\" IPS, 90Hz",2000,100,3600,"images/phones/oppo-a3x-4gb-128gb.jpg"],
+      ["OPPO","A3","8GB / 256GB","5,100mAh, 45W","6.67\" HD+, 90Hz",3200,160,6400,"images/phones/oppo-a3-8gb-256gb.jpg"],
+      ["OPPO","A5","6GB / 128GB","6,000mAh, 45W","6.67\" IPS LCD",2600,130,5200,"images/phones/oppo-a5-6gb-128gb.png"],
+      ["OPPO","Reno 13F 4G","8GB / 256GB","5,800mAh, 45W","6.67\" AMOLED, 120Hz",4300,210,8000,"images/phones/oppo-reno-13f-4g-8gb-256gb.jpg"],
+      ["ZTE","A36","2GB / 64GB","5,000mAh","6.75\" HD+ IPS",1000,80,1500,"images/phones/zte-a36-2gb-64gb.jpg"],
+      ["ZTE","A36","4GB / 64GB","5,000mAh","6.75\" IPS LCD",1300,75,1500,"images/phones/zte-a36-4gb-64gb.jpg"],
+      ["ZTE","A56","4GB / 128GB","5,000mAh, 10W","6.75\" IPS, 90Hz",1500,80,1700,"images/phones/zte-a56-4gb-128gb.webp"],
+      ["ZTE","A76","4GB / 128GB","5,000mAh","6.75\" IPS, 90Hz",2000,90,null,"images/phones/zte-a76-4gb-128gb.png"],
+      ["ZTE","A57","4GB / 64GB","5,000mAh, 22.5W","6.75\" HD+, 120Hz",1500,100,null,"images/phones/zte-a57-4gb-64gb.png"],
+      ["REALME","C100i","4GB / 64GB","7,000mAh, 15W","6.8\" HD+, 120Hz",1500,110,null,"images/phones/realme-c100i-4gb-64gb.jpg"]
+    ];
+    var B="All";
+    var brands=["All"].concat(D.map(function(d){return d[0]}).filter(function(v,i,a){return a.indexOf(v)==i}));
+    var f=function(n){return n.toLocaleString("en-KE")};
+
+    function productLabel(d){return d[0]+" "+d[1]+" "+d[2]}
+    function imagePlaceholder(d,eager){
+      var loading=eager?"eager":"lazy";
+      var priority=eager?' fetchpriority="high"':"";
+      return '<div class="product-media"><img class="product-image" src="'+d[8]+'" alt="'+productLabel(d)+' smartphone front and back product image" loading="'+loading+'" decoding="async"'+priority+
+        ' onload="this.classList.add(\'loaded\');this.nextElementSibling.hidden=true" onerror="this.classList.remove(\'loaded\');this.nextElementSibling.hidden=false">'+
+        '<div class="image-placeholder" role="img" aria-label="Product image placeholder for '+productLabel(d)+'; upload the genuine photo to '+d[8]+'">'+
+        '<span class="placeholder-mark" aria-hidden="true">▧</span><span class="placeholder-label"><span class="placeholder-model">'+d[1]+'</span>'+
+        '<span class="placeholder-caption">'+d[0]+' · '+d[2]+'<br>Genuine product photo needed</span></span></div></div>';
+    }
+    function orderWhatsApp(d){
+      return "https://wa.me/254790776575?text="+encodeURIComponent("Hi Bosetech Phone, I would like to order or ask about the "+productLabel(d)+". Please confirm availability, full price and payment terms.");
+    }
+    function cardActions(d){
+      return '<div class="card-actions"><a class="btn btn-details" href="#shop" onclick="viewProduct(\''+d[0]+'\',\''+d[1]+'\')">View Details</a>'+
+        '<a class="btn btn-wa" href="'+orderWhatsApp(d)+'" target="_blank" rel="noopener">Order via WhatsApp</a>'+
+        '<a class="btn btn-details" href="https://eazy2get.com/?ref=REF011" target="_blank" rel="noopener" onclick="cp()">Place order · REF011</a></div>';
+    }
+    function productCard(d){
+      var sale=d[7];
+      return '<article class="card">'+imagePlaceholder(d)+'<div class="br">'+d[0]+'</div><div class="nm"><span>'+d[1]+'</span>'+(sale?'<span class="tag">OFFER</span>':'')+'</div>'+
+        '<div class="sp"><b>'+d[2]+'</b><br><span class="price-pending">Full selling price (KSh): confirm</span></div>'+
+        '<div class="pr"><div><small>Deposit</small>'+(sale?'<span class="old">KSh '+f(sale)+'</span>':'')+'<span class="dep '+(sale?'sale':'')+'">KSh '+f(d[5])+'</span></div>'+
+        '<div class="dl"><small>Daily instalment</small>KSh '+f(d[6])+'</div></div>'+cardActions(d)+'</article>';
+    }
+    function renderHomeShowcase(){
+      document.getElementById("heroProducts").innerHTML=D.slice(1,4).map(function(d){return imagePlaceholder(d,true)}).join("");
+      document.getElementById("homeCategories").innerHTML=brands.slice(1).map(function(brand){
+        var count=D.filter(function(d){return d[0]===brand}).length;
+        return '<a class="category-link" href="#shop" onclick="openCategory(\''+brand+'\')">'+brand+' <span>'+count+'</span></a>';
+      }).join("");
+      document.getElementById("homeGrid").innerHTML=D.slice(0,8).map(productCard).join("");
+      document.getElementById("offerGrid").innerHTML=D.filter(function(d){return d[7]!==null}).map(function(d){
+        return '<article class="offer-card">'+imagePlaceholder(d)+'<div class="br">'+d[0]+'</div><h3 style="margin:3px 0 0">'+d[1]+' · '+d[2]+'</h3>'+
+          '<div class="offer-terms"><div class="offer-term"><small>Full selling price (KSh)</small><strong>Confirm</strong></div>'+
+          '<div class="offer-term"><small>Deposit</small><strong>KSh '+f(d[5])+'</strong></div>'+
+          '<div class="offer-term"><small>Daily instalment</small><strong>KSh '+f(d[6])+'</strong></div>'+
+          '<div class="offer-term"><small>Payment duration</small><strong>Confirm</strong></div></div>'+cardActions(d)+'</article>';
+      }).join("");
+    }
+    function viewProduct(brand,model){
+      B=brand;
+      document.getElementById("q").value=model;
+      chips();
+      location.hash="#shop";
+      if(document.querySelector('[data-page="shop"]').classList.contains("active")) draw();
+    }
+    function openCategory(brand){
+      B=brand;
+      document.getElementById("q").value="";
+      chips();
+      location.hash="#shop";
+      if(document.querySelector('[data-page="shop"]').classList.contains("active")) draw();
+    }
+    function chips(){
+      document.getElementById("chips").innerHTML=brands.map(function(b){
+        return '<button type="button" class="chip'+(b==B?' on':'')+'" onclick="B='+(b=="All"?'\"All\"':'\"'+b.replace(/"/g,"&quot;")+'\"')+';chips();draw()">'+b+'</button>';
+      }).join("");
+    }
+    function draw(){
+      var q=document.getElementById("q").value.toLowerCase();
+      var r=D.filter(function(d){return (B=="All"||d[0]==B)&&(d.join(" ").toLowerCase().indexOf(q)>-1)});
+      document.getElementById("count").textContent=r.length+(r.length===1?" device available":" devices available")+" · Deposits and daily payments shown in KES";
+      document.getElementById("g").innerHTML=r.length?r.map(function(d){
+        return '<article class="card">'+imagePlaceholder(d)+'<div class="br">'+d[0]+'</div><div class="nm"><span>'+d[1]+'</span>'+(d[7]?'<span class="tag">SEASONAL SALE</span>':'')+'</div>'+
+          '<div class="sp"><b>'+d[2]+'</b><br>Battery: '+d[3]+'<br>Display: '+d[4]+'<br><span class="price-pending">Full selling price (KSh): confirm</span></div>'+
+          '<div class="pr"><div><small>Deposit</small>'+(d[7]?'<span class="old">KSh '+f(d[7])+'</span>':'')+'<span class="dep '+(d[7]?'sale':'')+'">KSh '+f(d[5])+'</span></div>'+
+          '<div class="dl"><small>Daily instalment</small>KSh '+f(d[6])+'</div></div>'+cardActions(d)+'</article>';
+      }).join(""):'<div class="empty">No devices match your search.</div>';
+    }
+    function cp(){
+      var code="REF011";
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code)}
+        else{var a=document.createElement("textarea");a.value=code;a.setAttribute("readonly"," ");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+      }catch(e){}
+      showToast("Referral code REF011 copied.");
+    }
+    function showToast(message){
+      var toast=document.getElementById("toast");
+      toast.textContent=message;toast.className="show";
+      setTimeout(function(){toast.className=""},4000);
+    }
+    var pageTitles={
+      home:"Bosetech Phone | Smartphones & Flexible Payments in Kenya",
+      shop:"Shop Smartphones | Bosetech Phone",
+      about:"Who We Are | Bosetech Phone",
+      ordering:"How Ordering Works | Bosetech Phone",
+      delivery:"Delivery Policy | Bosetech Phone",
+      payment:"Payment Policy | Bosetech Phone",
+      tracking:"Track My Order | Bosetech Phone",
+      warranty:"Warranty & Returns | Bosetech Phone",
+      reviews:"Customer Reviews | Bosetech Phone",
+      contact:"Contact Us | Bosetech Phone",
+      guarantee:"Delivery & Security Guarantee | Bosetech Phone"
+    };
+    function route(){
+      var routeName=(location.hash||"#home").replace(/^#/,"");
+      if(!pageTitles[routeName]) routeName="home";
+      document.querySelectorAll(".page").forEach(function(page){page.classList.toggle("active",page.dataset.page===routeName)});
+      document.querySelectorAll(".nav-menu a").forEach(function(link){link.classList.toggle("active",link.dataset.route===routeName)});
+      document.title=pageTitles[routeName];
+      document.getElementById("navMenu").classList.remove("open");
+      document.getElementById("navToggle").setAttribute("aria-expanded","false");
+      window.scrollTo({top:0,behavior:"auto"});
+      if(routeName==="shop"){chips();draw()}
+    }
+    window.addEventListener("hashchange",route);
+    document.getElementById("navToggle").addEventListener("click",function(){
+      var open=document.getElementById("navMenu").classList.toggle("open");
+      this.setAttribute("aria-expanded",open?"true":"false");
+    });
+    document.getElementById("trackingForm").addEventListener("submit",function(event){
+      event.preventDefault();
+      var id=document.getElementById("orderId");
+      var status=document.getElementById("trackingStatus");
+      if(!id.value.trim()){status.textContent="Enter your Order ID to continue.";status.className="form-status show";id.focus();return}
+      status.textContent="No live tracking backend is configured. Please contact the official Bosetech Phone support number with order ID "+id.value.trim()+" to request a status update.";
+      status.className="form-status show";
+    });
+    document.getElementById("contactForm").addEventListener("submit",function(event){
+      event.preventDefault();
+      var name=document.getElementById("contactName");
+      var topic=document.getElementById("contactTopic");
+      var message=document.getElementById("contactMessage");
+      var status=document.getElementById("contactStatus");
+      if(!name.value.trim()||!topic.value.trim()||!message.value.trim()){status.textContent="Please complete all fields.";status.className="form-status show";return}
+      var text="Hi Bosetech Phone, my name is "+name.value.trim()+". Topic: "+topic.value.trim()+". "+message.value.trim();
+      window.open("https://wa.me/254790776575?text="+encodeURIComponent(text),"_blank","noopener");
+      status.textContent="Opening WhatsApp with your prepared message.";status.className="form-status show";
+    });
+    document.getElementById("year").textContent=new Date().getFullYear();
+    chips();draw();renderHomeShowcase();route();
+  </script>
+</body>
+</html>
